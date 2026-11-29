@@ -1,0 +1,88 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-product-list-component',
+  standalone: false,
+  styleUrl: './product-list-component.css',
+  templateUrl: './product-list-component.html',
+})
+export class ProductListComponent {
+
+  products = [
+    {
+      id: 1,
+      name: "Laptop",
+      price: 850,
+      category: "Electronics",
+      isAvailable: true,
+      discount: 15,
+      image: "images/laptop.jpg"
+    },
+    {
+      id: 2,
+      name: "Smartphone",
+      price: 450,
+      category: "Electronics",
+      isAvailable: true,
+      discount: 0,
+      image: "images/smartphone.jpg"
+    },
+    {
+      id: 3,
+      name: "Headphones",
+      price: 120,
+      category: "Accessories",
+      isAvailable: false,
+      discount: 10,
+      image: "images/headphones.jpg"
+    },
+    {
+      id: 4,
+      name: "Smart Watch",
+      price: 180,
+      category: "Accessories",
+      isAvailable: true,
+      discount: 20,
+      image: "images/watch.jpg"
+    },
+    {
+      id: 5,
+      name: "Tablet",
+      price: 300,
+      category: "Electronics",
+      isAvailable: false,
+      discount: 5,
+      image: "images/tablet.jpg"
+    },
+    {
+      id: 6,
+      name: "Keyboard",
+      price: 65,
+      category: "Accessories",
+      isAvailable: true,
+      discount: 0,
+      image: "images/keyboard.jpg"
+    },
+    {
+      id: 7,
+      name: "Gaming Mouse",
+      price: 45,
+      category: "Accessories",
+      isAvailable: true,
+      discount: 10,
+      image: "images/mouse.jpg"
+    },
+    {
+      id: 8,
+      name: "Monitor",
+      price: 220,
+      category: "Electronics",
+      isAvailable: false,
+      discount: 0,
+      image: "images/monitor.jpg"
+    }
+  ]
+  orderStatus: string = "Pending";
+  selectedCategory: string = "All Products";
+
+}

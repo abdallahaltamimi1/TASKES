@@ -1,0 +1,87 @@
+@for (product of products; track product.id) {
+
+    <div class="card" [ngClass]="{
+        'discount-card': product.discount > 0,
+        'available-card': product.isAvailable,
+        'unavailable-card': !product.isAvailable,
+        'premium-card': product.price > 500
+    }" [ngStyle]="{
+    'opacity': product.isAvailable ? 1 : 0.5
+}">
+
+        <img [src]="product.image" width="200">
+
+        <h1>{{ product.name }}</h1>
+        <p  [ngStyle]="{
+    'color': product.discount > 0 ? 'red' : 'black',
+    'font-size': product.price > 500 ? '30px' : '18px'
+}">{{ product.price }} JD</p>
+        <p>{{ product.category }}</p>
+
+        @if (product.isAvailable) {
+            <p>Available</p>
+        } @else {
+            <p>Out of Stock</p>
+        }
+
+        @if (product.discount > 0) {
+            <p >Special Offer</p>
+        } @else {
+            <p>No Discount</p>
+        }
+
+        @if (product.isAvailable) {
+            <button>Buy Now</button>
+        }
+
+        @if (product.price > 500) {
+            <p>Premium Product</p>
+        }
+
+    </div>
+}
+
+@switch (orderStatus) {
+
+    @case ("Pending") {
+        <p>Your order is waiting for confirmation.</p>
+    }
+
+    @case ("Processing") {
+        <p>Your order is being prepared.</p>
+    }
+
+    @case ("Shipped") {
+        <p>Your order has been shipped.</p>
+    }
+
+    @case ("Delivered") {
+        <p>Your order has been delivered.</p>
+    }
+
+    @default {
+        <p>Unknown order status.</p>
+    }
+}
+
+
+<h2>Categories</h2>
+
+<p>All Products</p>
+<p>Electronics</p>
+<p>Accessories</p>
+
+<h3>Selected Category: {{ selectedCategory }}</h3>
+
+@if (selectedCategory === "All Products") {
+    <p>You are viewing all products.</p>
+}
+@else if (selectedCategory === "Electronics") {
+    <p>You selected Electronics.</p>
+}
+@else if (selectedCategory === "Accessories") {
+    <p>You selected Accessories.</p>
+}
+@else {
+    <p>Invalid Category.</p>
+}

@@ -1,0 +1,16 @@
+.discount-card {
+    background-color: lightyellow;
+}
+
+.available-card {
+    border: 2px solid green;
+}
+
+.unavailable-card {
+    border: 2px solid red;
+    opacity: 0.6;
+}
+
+.premium-card {
+    box-shadow: 0 0 10px gold;
+}
