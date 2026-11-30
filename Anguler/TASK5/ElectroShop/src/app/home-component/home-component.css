@@ -1,0 +1,41 @@
+.home {
+  text-align: center;
+  padding: 40px;
+  background-color: #f5f5f5;
+}
+
+h1 {
+  color: #2563eb;
+  font-size: 40px;
+}
+
+p {
+  color: #555;
+}
+
+.offers {
+  background-color: #e0edff;
+  padding: 30px;
+  margin: 20px;
+  border-radius: 10px;
+}
+
+.category {
+  background-color: white;
+  padding: 30px;
+  margin: 20px;
+  border-radius: 10px;
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1e40af;
+}

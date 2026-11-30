@@ -1,0 +1,28 @@
+h1, h2 {
+  text-align: center;
+}
+
+h1 {
+  color: #2563eb;
+  margin: 30px;
+}
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  width: 250px;
+  padding: 40px;
+  background-color: #e0edff;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px #00000015;
+}
+
+.card:hover {
+  background-color: #c7dfff;
+}

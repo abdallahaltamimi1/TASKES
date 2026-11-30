@@ -1,0 +1,31 @@
+.details {
+  text-align: center;
+  padding: 30px;
+  max-width: 500px;
+  margin: 30px auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+img {
+  width: 250px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.available {
+  color: green;
+}
+
+.unavailable {
+  color: red;
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
