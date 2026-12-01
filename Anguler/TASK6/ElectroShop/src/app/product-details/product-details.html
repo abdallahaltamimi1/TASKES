@@ -1,0 +1,59 @@
+<div class="details-container">
+
+  @if (product) {
+
+    <div class="details-card">
+
+      <div class="product-image">
+        <img [src]="product.image" [alt]="product.name">
+      </div>
+
+      <div class="details-info">
+
+        <h1>{{ product.name }}</h1>
+
+        <span class="category">
+          {{ product.category }}
+        </span>
+
+        <p class="description">
+          {{ product.description }}
+        </p>
+
+        <h2 class="price">{{ product.price }} JD</h2>
+
+        @if (product.discount > 0) {
+          <span class="discount">
+            {{ product.discount }}% OFF
+          </span>
+        } @else {
+          <p>No Discount</p>
+        }
+
+        @if (product.isAvailable) {
+          <p class="available">In Stock</p>
+          <button class="buy-btn">Buy Now</button>
+        } @else {
+          <p class="unavailable">Out of Stock</p>
+          <button class="buy-btn" disabled>
+            Unavailable
+          </button>
+        }
+
+        <a class="back-btn" routerLink="/products">
+          Back to Products
+        </a>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <h2>Product Not Found</h2>
+
+    <a routerLink="/products">Back to Products</a>
+
+  }
+
+</div>

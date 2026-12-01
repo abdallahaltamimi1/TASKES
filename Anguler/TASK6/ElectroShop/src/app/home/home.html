@@ -1,0 +1,46 @@
+<section class="hero">
+  <h1>Welcome to ElectroShop</h1>
+  <p>Discover the latest technology</p>
+
+  <a routerLink="/products" class="view-btn">
+    Explore Products
+  </a>
+</section>
+
+<section class="featured-section">
+
+  <h2>Featured Products</h2>
+
+  <div class="featured-grid">
+
+    @for (product of featuredProducts; track product.id) {
+
+      <div class="featured-card">
+
+        <img [src]="product.image" [alt]="product.name">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.price }} JD</p>
+
+        <a class="view-btn"
+           [routerLink]="['/products', product.id]">
+          View Details
+        </a>
+
+      </div>
+
+    } @empty {
+      <p>No products found.</p>
+    }
+    
+
+  </div>
+  <h2>ELECTROSHOP OVERVIEW</h2>
+
+<p>
+  {{ totalProducts }} Total Products |
+  {{ availableProducts }} Available Products
+</p>
+
+</section>
