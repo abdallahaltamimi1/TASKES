@@ -1,0 +1,63 @@
+<div class="categories-grid">
+
+  @for (category of categories; track category) {
+
+    <div class="category-card"
+      [ngClass]="category === selectedCategory ? 'selected' : ''">
+
+      <h2>{{ category | titlecase }}</h2>
+
+      <p>Number of products: {{ getProductCount(category) }}</p>
+
+      <button type="button"
+        (click)="getProductsByCategory(category)">
+        View Products
+      </button>
+
+      @if (category === selectedCategory) {
+
+        @switch (selectedCategory) {
+
+          @case ('Electronics') {
+            <p>Explore our latest electronic devices.</p>
+          }
+
+          @case ('Gaming') {
+            <p>Discover gaming products.</p>
+          }
+
+          @case ('Accessories') {
+            <p>Find accessories for your devices.</p>
+          }
+
+          @case ('Home Appliances') {
+            <p>Explore home appliances.</p>
+          }
+
+          @default {
+            <p>Explore our products.</p>
+          }
+        }
+
+        @if (productsByCategory.length === 0) {
+          <p>No products available in this category.</p>
+        } @else {
+
+          @for (product of productsByCategory; track product.id) {
+
+            <div class="product-card">
+
+              <img [src]="product.image" [alt]="product.name">
+
+              <h3>{{ product.name }}</h3>
+
+              <p>{{ product.price | currency:'JOD' }}</p>
+
+            </div>
+
+          }
+        }
+      }
+    </div>
+  }
+</div>

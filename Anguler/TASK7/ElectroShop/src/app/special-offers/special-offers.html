@@ -1,0 +1,37 @@
+<h1>Special Offers</h1>
+
+@if (specialOffers.length === 0) {
+  <p>No special offers available.</p>
+} @else {
+
+  <div class="products-grid">
+
+    @for (product of specialOffers | slice:0:6; track product.id) {
+
+      <div class="product-card">
+
+        <img [src]="product.image" [alt]="product.name">
+
+        <h2>{{ product.name | titlecase }}</h2>
+
+        <p>{{ product.category | titlecase }}</p>
+
+        <p class="original-price">
+          Original Price:
+          {{ product.price | currency:'JOD' }}
+        </p>
+
+        <p class="discount">
+          Discount: {{ product.discount / 100 | percent }}
+        </p>
+
+        <p class="final-price">
+          Final Price:
+          {{ getFinalPrice(product) | currency:'JOD' }}
+        </p>
+
+      </div>
+    }
+
+  </div>
+}

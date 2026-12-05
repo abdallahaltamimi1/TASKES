@@ -1,0 +1,19 @@
+<section>
+  <h1>{{ welcome | uppercase }}</h1>
+  <p>{{ description| titlecase  }}</p>
+</section>
+
+@for ( product of products; track product.id) {
+  <div class="product-card">
+    <h2>{{ product.name }}</h2>
+    <img [src]="product.image" [alt]="product.name">
+    <p>Price: {{ product.price | number:'1.1-1' }} JOD</p>
+    <p>Discount: {{ product.discount/100 | percent }}</p>
+   
+    <button type="button" [routerLink]="['/product', product.id]">View Details</button>
+  </div>
+}
+<h1>Products Summary</h1>
+<p>Total products: {{ numberOfProducts() }}</p>
+<p>Available products: {{ numberOfAvailableProducts() }}</p>
+<p>Discounted products: {{ numberOfDiscountedProducts() }}</p>

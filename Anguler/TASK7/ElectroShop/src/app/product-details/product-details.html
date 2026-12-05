@@ -1,0 +1,45 @@
+@if (product) {
+
+  <div class="product-details">
+
+    <img [src]="product.image" [alt]="product.name">
+
+    <h2>{{ product.name | titlecase }}</h2>
+
+    <p>Product ID: {{ product.id }}</p>
+
+    <p>Category: {{ product.category | titlecase }}</p>
+
+    <p>
+      Description: {{ product.description | slice:0:150 }}
+    </p>
+
+    <p>
+      Original Price:
+      {{ product.price | currency:'JOD':'code':'1.2-2' }}
+    </p>
+
+    <p>
+      Discount: {{ product.discount / 100 | percent }}
+    </p>
+
+    <p>
+      Final Price:
+      {{ calculateDiscountedPrice(product) | currency:'JOD':'code':'1.2-2' }}
+    </p>
+
+    @if (product.isAvailable) {
+      <p class="available">Available</p>
+    } @else {
+      <p class="out-of-stock">Out of stock</p>
+    }
+
+  </div>
+
+} @else {
+  <p>Product not found.</p>
+}
+
+<button type="button" routerLink="/products">
+  Back to Products
+</button>
