@@ -1,0 +1,81 @@
+<h1>Checkout</h1>
+
+@if (!orderSuccess()) {
+
+  <form #checkoutForm="ngForm" (ngSubmit)="placeOrder()">
+
+    <label>Customer Name</label>
+
+    <input
+      type="text"
+      name="customerName"
+      [(ngModel)]="customerName"
+      required>
+
+    <label>Email</label>
+
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+      email>
+
+    <label>Phone Number</label>
+
+    <input
+      type="tel"
+      name="phone"
+      [(ngModel)]="phone"
+      required>
+
+    <label>Delivery Address</label>
+
+    <textarea
+      name="address"
+      [(ngModel)]="address"
+      required>
+    </textarea>
+
+    <h2>Selected Products</h2>
+
+    @for (item of products(); track item.product.id) {
+
+      <p>
+        {{ item.product.title }}
+        × {{ item.quantity }}
+      </p>
+
+    }
+
+    <h2>
+      Total: {{ getGrandTotal() | currency:'USD' }}
+    </h2>
+
+    <button
+      type="submit"
+      [disabled]="checkoutForm.invalid ||
+                  products().length === 0 ||
+                  submitting()">
+
+      Confirm Order
+
+    </button>
+
+    @if (orderError()) {
+      <p>Order failed. Please try again.</p>
+    }
+
+  </form>
+
+} @else {
+
+  <h2>Order Confirmed Successfully!</h2>
+
+  <p>Thank you for your purchase.</p>
+
+  <button type="button" routerLink="/electronics">
+    Continue Shopping
+  </button>
+
+}

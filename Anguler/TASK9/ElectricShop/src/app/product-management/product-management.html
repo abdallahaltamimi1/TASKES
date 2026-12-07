@@ -1,0 +1,304 @@
+<div class="management-container">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Product Management</h1>
+      <p>Manage, update and delete store products.</p>
+    </div>
+
+    <div class="product-count">
+      Total Products: {{ products.length }}
+    </div>
+
+  </div>
+
+  <!-- Success Message -->
+
+  @if (successMessage) {
+    <div class="success-message">
+      {{ successMessage }}
+    </div>
+  }
+
+  <!-- Error Message -->
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Loading -->
+
+  @if (loading) {
+    <p class="loading">Loading products...</p>
+  }
+
+  <!-- Update Product Form -->
+
+  @if (selectedProduct) {
+
+    <div class="modal-overlay">
+
+      <div class="edit-modal">
+
+        <div class="modal-header">
+
+          <h2>Update Product</h2>
+
+          <button type="button"
+                  class="close-btn"
+                  [disabled]="submitting"
+                  (click)="cancelEdit()">
+            &times;
+          </button>
+
+        </div>
+
+        <p>Product ID: {{ selectedProduct.id }}</p>
+
+        <form #editForm="ngForm"
+              (ngSubmit)="updateProduct()">
+
+          <div class="form-group">
+
+            <label>Product Name</label>
+
+            <input type="text"
+                   name="title"
+                   [(ngModel)]="selectedProduct.title"
+                   required>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Description</label>
+
+            <textarea name="description"
+                      [(ngModel)]="selectedProduct.description"
+                      rows="4"
+                      required>
+            </textarea>
+
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label>Price</label>
+
+              <input type="number"
+                     name="price"
+                     [(ngModel)]="selectedProduct.price"
+                     min="0"
+                     required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Brand</label>
+
+              <input type="text"
+                     name="brand"
+                     [(ngModel)]="selectedProduct.brand">
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Category</label>
+
+              <input type="text"
+                     name="category"
+                     [(ngModel)]="selectedProduct.category"
+                     required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Stock Quantity</label>
+
+              <input type="number"
+                     name="stock"
+                     [(ngModel)]="selectedProduct.stock"
+                     min="0"
+                     required>
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Discount Percentage</label>
+
+              <input type="number"
+                     name="discountPercentage"
+                     [(ngModel)]="selectedProduct.discountPercentage"
+                     min="0"
+                     max="100"
+                     required>
+
+            </div>
+
+          </div>
+
+          <div class="form-group">
+
+            <label>Product Image URL</label>
+
+            <input type="text"
+                   name="thumbnail"
+                   [(ngModel)]="selectedProduct.thumbnail"
+                   required>
+
+          </div>
+
+          <img class="preview-image"
+               [src]="selectedProduct.thumbnail"
+               [alt]="selectedProduct.title">
+
+          @if (errorMessage) {
+            <p class="error-message">{{ errorMessage }}</p>
+          }
+
+          <div class="form-actions">
+
+            <button type="button"
+                    class="cancel-btn"
+                    [disabled]="submitting"
+                    (click)="cancelEdit()">
+              Cancel
+            </button>
+
+            <button type="submit"
+                    class="update-btn"
+                    [disabled]="editForm.invalid || submitting">
+
+              @if (submitting) {
+                Updating...
+              } @else {
+                Update Product
+              }
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  }
+
+  <!-- Products Table -->
+
+  @if (!loading) {
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Image</th>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Brand</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          @for (product of products; track product.id) {
+
+            <tr>
+
+              <td>
+                <img class="product-image"
+                     [src]="product.thumbnail"
+                     [alt]="product.title">
+              </td>
+
+              <td>{{ product.id }}</td>
+
+              <td>{{ product.title }}</td>
+
+              <td>{{ product.brand || 'N/A' }}</td>
+
+              <td>{{ product.category | titlecase }}</td>
+
+              <td>{{ product.price | currency:'USD' }}</td>
+
+              <td>
+
+                @if (product.stock > 0) {
+
+                  <span class="in-stock">
+                    {{ product.stock }}
+                  </span>
+
+                } @else {
+
+                  <span class="out-of-stock">
+                    Out of Stock
+                  </span>
+
+                }
+
+              </td>
+
+              <td>
+
+                <div class="actions">
+
+                  <button type="button"
+                          class="edit-btn"
+                          [disabled]="submitting"
+                          (click)="editProduct(product.id)">
+                    Edit
+                  </button>
+
+                  <button type="button"
+                          class="delete-btn"
+                          [disabled]="submitting"
+                          (click)="deleteProduct(product.id)">
+                    Delete
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="8" class="empty-message">
+                No products found.
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  }
+
+</div>

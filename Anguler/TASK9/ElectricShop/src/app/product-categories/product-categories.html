@@ -1,0 +1,9 @@
+@for (category of categories() ; track category) {
+  <h2>{{ category }}</h2>
+  <button
+    type="button"
+    routerLink="/electronics"
+    [queryParams]="{ category: category }">
+    View Products
+  </button>
+}

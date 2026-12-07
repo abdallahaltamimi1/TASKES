@@ -1,0 +1,71 @@
+@if (product(); as p) {
+
+  <div class="details-container">
+
+    <img [src]="p.thumbnail" [alt]="p.title">
+
+    <div class="product-info">
+
+      <h1>{{ p.title }}</h1>
+
+      <p>{{ p.description }}</p>
+
+      <p>Category: {{ p.category }}</p>
+
+      @if (p.brand) {
+        <p>Brand: {{ p.brand }}</p>
+      }
+
+      <p>Rating: {{ p.rating }} / 5</p>
+
+      @if (p.discountPercentage > 0) {
+
+        <p class="old-price">
+          {{ p.price | currency:'USD' }}
+        </p>
+
+        <p class="new-price">
+          {{ getFinalPrice(p) | currency:'USD' }}
+        </p>
+
+        <p>Discount: {{ p.discountPercentage }}%</p>
+
+      } @else {
+
+        <p class="new-price">
+          {{ p.price | currency:'USD' }}
+        </p>
+
+      }
+
+      @if (p.stock !== undefined) {
+        <p>Available Stock: {{ p.stock }}</p>
+      }
+
+      <h3>Technical Specifications</h3>
+
+      @if (p.weight !== undefined) {
+        <p>Weight: {{ p.weight }}</p>
+      }
+
+      @if (p.dimensions) {
+        <p>Width: {{ p.dimensions.width }}</p>
+        <p>Height: {{ p.dimensions.height }}</p>
+        <p>Depth: {{ p.dimensions.depth }}</p>
+      }
+
+      @if (p.weight === undefined && !p.dimensions) {
+        <p>No specifications available.</p>
+      }
+
+      <button type="button" routerLink="/electronics">
+        Back to Products
+      </button>
+
+    </div>
+
+  </div>
+
+} @else {
+  <p>Loading product details...</p>
+}
