@@ -1,0 +1,40 @@
+<h1>Shopping Cart</h1>
+
+<table>
+
+  <thead>
+    <tr>
+      <th>Product Name</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Subtotal</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    @for (item of products(); track item.product.id) {
+
+      <tr>
+        <td>{{ item.product.title }}</td>
+
+        <td>{{ item.product.price | currency:'USD' }}</td>
+
+        <td>{{ item.quantity }}</td>
+
+        <td>{{ getSubtotal(item) | currency:'USD' }}</td>
+      </tr>
+
+    } @empty {
+      <tr>
+        <td colspan="4">Shopping cart is empty.</td>
+      </tr>
+    }
+
+  </tbody>
+
+</table>
+
+<h2>
+  Grand Total: {{ getGrandTotal() | currency:'USD' }}
+</h2>

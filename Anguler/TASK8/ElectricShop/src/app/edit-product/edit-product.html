@@ -1,0 +1,41 @@
+@if (product) {
+  <form (ngSubmit)="updateProduct()">
+
+    <h2>Edit Product</h2>
+
+    <label>Product Name</label>
+    <input type="text" name="title"
+           [(ngModel)]="product.title" required>
+
+    <label>Description</label>
+    <textarea name="description"
+              [(ngModel)]="product.description"></textarea>
+
+    <label>Price</label>
+    <input type="number" name="price"
+           [(ngModel)]="product.price" required>
+
+    <label>Brand</label>
+    <input type="text" name="brand"
+           [(ngModel)]="product.brand">
+
+    <label>Category</label>
+    <input type="text" name="category"
+           [(ngModel)]="product.category">
+
+    <label>Stock Quantity</label>
+    <input type="number" name="stock"
+           [(ngModel)]="product.stock">
+
+    <label>Discount Percentage</label>
+    <input type="number" name="discountPercentage"
+           [(ngModel)]="product.discountPercentage">
+
+    <label>Product Image</label>
+    <input type="text" name="thumbnail"
+           [(ngModel)]="product.thumbnail">
+
+    <button type="submit">Update Product</button>
+
+  </form>
+}
